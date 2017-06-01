@@ -27,7 +27,7 @@ The default stack page and the one shown when the main window is opened is the p
 
 It shows the SVG of the mouse being configured, but without button assignment as this is not required for setting the resolution. All resolutions are presented in a list. The `+` row adds a new resolution if the device allows this; if devices only support a static number of resolutions this row will not be shown. When a list row is hovered, the `x` appears and when clicked removes that resolution (again, if supported by the device only).
 
-Assigning resolutions to the mouse will most likely be done through macros. This is however not available on all devices, so a fallback needs to be in place. Suggestions are welcome!
+Assigning resolutions to the mouse will most likely be done through macros. This is however not available on all devices, so a fallback needs to be in place. Suggestions are welcome! The buttons that are assigned to switch resolutions should be indicated in the SVG.
 
 To actually configure a resolution the list row has to be clicked. When done, it will either expand downwards to reveal the controls or a popover will be displayed that contains the controls. The exact widgets to be used is not decided yet; ideally we would use a slider like the one used in [Logitech Gaming Software](https://secure.logitech.com/assets/53095/3/logitech-gaming-software-images.jpg) but this requires experimentation. If that doesn't work, the range (100-12000) with steps of 50 is too large to be comfortably used in a slider and a spinbutton will have to be used instead. This will thus require some experimentation once we get there.
 
