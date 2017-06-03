@@ -8,6 +8,8 @@ The following mockups currently do not handle the following scenarios:
 * New device connected while Piper was running.
   * *whot: I think these should be two different items*
     * *hjdskes: done. in case of the latter, if we're in the welcome screen then obviously it should be picked up, but if we're configuring another device then nothing should happen I think (perhaps an in-app notification telling the user that his device has been recognized)*
+* Configuring keyboards. This is a new [development](https://github.com/libratbag/libratbag/issues/172) that is currently outside the scope of this GSoC project. Given that this will likely require a completely different set of interface elements than a mouse, the only change required to the current mockups is a change in the Welcome screen to differentiate between keyboards and mice -- after that, a new set of stack pages can be loaded that are specific to keyboards.
+  * *hjdskes: I suppose adding a second list under the current list in the Welcome screen to separate keyboards from mice is enough here*
 
 # The Welcome screen
 
