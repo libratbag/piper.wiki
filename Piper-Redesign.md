@@ -3,8 +3,11 @@ A Piper redesign is in the works under Google Summer of Code 2017. All ideas and
 The following mockups currently do not handle the following scenarios:
 
 * Device found, but it went boom for some reason.
-* Device disconnected and a new device connected while Piper was running.
+* Device disconnected
+  * *hjdskes: I suppose all controls can be made insensitive, with an in-app notification informing the user of what happened. At the same time, any uncommitted changes will be lost, unless we can cache them until the device is connected again?*
+* New device connected while Piper was running.
   * *whot: I think these should be two different items*
+    * *hjdskes: done. in case of the latter, if we're in the welcome screen then obviously it should be picked up, but if we're configuring another device then nothing should happen I think (perhaps an in-app notification telling the user that his device has been recognized)*
 
 # The Welcome screen
 
@@ -14,6 +17,7 @@ The Welcome screen will be shown when Piper is opened and more than one configur
 
 The Welcome screen is skipped if only one device is found, as it wouldn't make sense to give the user an option in that case. Finally, if no devices are found, the following screen is presented instead:
   * *whot: let's make this smaller so it fits in the same space as the device list, that way we can make it easily disappear*
+    * *hjdskes: what is the point of making them the same size when one can hide/show widgets? If we hide the image and show the list, they will not overlap. The image now has the same width as the list, so it's a little bit smaller -- is this better?*
 
 ![The alternative Welcome screen when no devices are found](https://github.com/libratbag/piper/blob/wiki/redesign/welcome-no-devices.png)
 
@@ -29,24 +33,30 @@ The default stack page and the one shown when the main window is opened is the p
 
 It shows the SVG of the mouse being configured, but without button assignment as this is not required for setting the resolution. All resolutions are presented in a list. The `+` row adds a new resolution if the device allows this; if devices only support a static number of resolutions this row will not be shown. When a list row is hovered, the `x` appears and when clicked removes that resolution (again, if supported by the device only).
 
-Assigning resolutions to the mouse will most likely be done through macros. This is however not available on all devices, so a fallback needs to be in place. Suggestions are welcome! The buttons that are assigned to switch resolutions should be indicated in the SVG.
+Assigning resolutions to the mouse will most likely be done through a macro. This is however not available on all devices, so a fallback needs to be in place. Suggestions are welcome! The button(s) that is(are) assigned to switch resolutions should be indicated in the SVG.
   * *whot: note quite sure what you mean here. Resolutions are a fairly static thing, set up once and then the buttons merely cycle through the ones already set. there are no buttons that assign resolutions on the fly*
+    * *hjdskes: thanks, I think I worded it better now.*
 
 To actually configure a resolution the list row has to be clicked. When done, it will either expand downwards to reveal the controls or a popover will be displayed that contains the controls. The exact widgets to be used is not decided yet; ideally we would use a slider like the one used in [Logitech Gaming Software](https://secure.logitech.com/assets/53095/3/logitech-gaming-software-images.jpg) but this requires experimentation. If that doesn't work, the range (100-12000) with steps of 50 is too large to be comfortably used in a slider and a spinbutton will have to be used instead. This will thus require some experimentation once we get there.
 
 The `<` button in the left of the headerbar goes back to the Welcome screen to configure another device. It is not shown when there is only a single device.
 
-The Profile button in the left of the headerbar opens a popover that can be used to switch or add and remove profiles. All available profiles are shown; clicking a list row switches to that profile. When the popover is opened, the currently active profile is pre-selected. The add and remove buttons are not shown when a device allows only a static number of profiles. The scenario in which a device does not allow for the removal of profiles but does allow for them to be disabled is not yet handled. We could for example make the disabled profiles insensitive, but then how do we make them sensitive again? Similarly, we could "delete" them through the delete button but in that case, how do we get them back? The default profile is identified by the checkmark in its list row. Hovering a non-default profile shows the checkmark; when clicked, this profile is made the default instead.
+The Profile button in the left of the headerbar opens a popover that can be used to switch or add and remove profiles. All available profiles are shown; clicking a list row switches to that profile. When the popover is opened, the currently active profile is pre-selected. The add and remove buttons are not shown when a device allows only a static number of profiles and are insensitive when their actions cannot be performed (e.g. when the maximum number of profiles is reached, or when there is only a single profile left). The scenario in which a device does not allow for the removal of profiles but does allow for them to be disabled works similar to "removing" a profile, but it is simply hidden instead. The default profile is identified by the checkmark in its list row. Hovering a non-default profile shows the checkmark; when clicked, this profile is made the default instead.
 
   * *whot: all devices have a limited number of profiles, we need to handle the case of not adding any more profiles. With that case, the "disable first, then re-add later" is the same as adding profiles*
+    * *hjdskes: got it. one question: does "adding" a profile under this scenario restore the "deleted" one as-is, or is the profile reset to defaults before it is shown again?*
 
 The Save button in the right of the headerbar commits the changes made. There will also be a time-based commit, where after X seconds of inactivity the current profile is committed. We don't want to write for every change because it takes too long, but we can e.g. write when the user isn't actively doing stuff.
+
+  * *hjdskes: I'm not sure about the time-based commit; the save button gives the impression that the user has control over saving the changes made. A "hidden" time-based commit might be very confusing in that sense*
 
 ## Buttons
 
 ![The Buttons stack page](https://github.com/libratbag/piper/blob/wiki/redesign/buttons.png)
 
 The second stack pages allows for the assignment of macros to buttons. It again shows the SVG of the mouse being configured, but this time it does show the button mappings to assist the user. All the buttons are listed in the list; if there are too many then the list will scroll. Clicking on a list row opens a dialog to assign a macro; the design of this dialog is not yet finished.
+
+  * *hjdskes: a nice attention to detail would be to highlight the line + button name in the SVG when the user is editing a button mapping*
 
 ## LEDs
 
