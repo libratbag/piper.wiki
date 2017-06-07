@@ -5,11 +5,14 @@ The following mockups currently do not handle the following scenarios:
 * Device found, but it went boom for some reason.
 * Device disconnected
   * *hjdskes: I suppose all controls can be made insensitive, with an in-app notification informing the user of what happened. At the same time, any uncommitted changes will be lost, unless we can cache them until the device is connected again?*
+    * *whot: do we need to do anything but return to the device selection screen/no device screen? A physical device unplug is not usually something accidental. It only needs to be defined, but not sophisticated.*
 * New device connected while Piper was running.
   * *whot: I think these should be two different items*
     * *hjdskes: done. in case of the latter, if we're in the welcome screen then obviously it should be picked up, but if we're configuring another device then nothing should happen I think (perhaps an in-app notification telling the user that his device has been recognized)*
+    * *whot: for the first instance, just make sure the back button shows up and we're good. The notification is a feature nice to have later, but since we're dealing with physical devices anyway, the notification seems superfluous.*
 * Configuring keyboards. This is a new [development](https://github.com/libratbag/libratbag/issues/172) that is currently outside the scope of this GSoC project. Given that this will likely require a completely different set of interface elements than a mouse, the only change required to the current mockups is a change in the Welcome screen to differentiate between keyboards and mice -- after that, a new set of stack pages can be loaded that are specific to keyboards.
   * *hjdskes: I suppose adding a second list under the current list in the Welcome screen to separate keyboards from mice is enough here*
+    * *whot: the difficult bit for that is that we don't quite know yet how/whether to identify mouse vs keyboard or just treat them for the capabilities they have. Open question still*
 
 # The Welcome screen
 
@@ -20,6 +23,7 @@ The Welcome screen will be shown when Piper is opened and more than one configur
 The Welcome screen is skipped if only one device is found, as it wouldn't make sense to give the user an option in that case. Finally, if no devices are found, the following screen is presented instead:
   * *whot: let's make this smaller so it fits in the same space as the device list, that way we can make it easily disappear*
     * *hjdskes: what is the point of making them the same size when one can hide/show widgets? If we hide the image and show the list, they will not overlap. The image now has the same width as the list, so it's a little bit smaller -- is this better?*
+       * *whot: yeah, thanks. designers will argue better than I do but the basic idea is to have the visual focus area not change too much, hence the size of the image being the size of whatever replaces it*
 
 ![The alternative Welcome screen when no devices are found](https://github.com/libratbag/piper/blob/wiki/redesign/welcome-no-devices.png)
 
@@ -47,10 +51,12 @@ The Profile button in the left of the headerbar opens a popover that can be used
 
   * *whot: all devices have a limited number of profiles, we need to handle the case of not adding any more profiles. With that case, the "disable first, then re-add later" is the same as adding profiles*
     * *hjdskes: got it. one question: does "adding" a profile under this scenario restore the "deleted" one as-is, or is the profile reset to defaults before it is shown again?*
+      * *whot: whatever the device gives us, not something we need to worry about in piper, it'll be decided by libratbag*
 
 The Save button in the right of the headerbar commits the changes made. There will also be a time-based commit, where after X seconds of inactivity the current profile is committed. We don't want to write for every change because it takes too long, but we can e.g. write when the user isn't actively doing stuff.
 
   * *hjdskes: I'm not sure about the time-based commit; the save button gives the impression that the user has control over saving the changes made. A "hidden" time-based commit might be very confusing in that sense*
+    * *whot: fair call, let's leave it as a maybe for now*
 
 ## Buttons
 
