@@ -1,4 +1,4 @@
-A Piper redesign is in the works under Google Summer of Code 2017. All ideas and mockups will be presented here, so that we can gather opinions and feedback to finalize the design.
+A Piper redesign is in the works under Google Summer of Code 2017. All ideas and mockups will be presented here, so that we can gather opinions and feedback to finalize the design. Please see the final paragraph for the designs of other, related software.
 
 The following mockups currently do not handle the following scenarios:
 
@@ -78,3 +78,55 @@ which ([libratbag issue
 171](https://github.com/libratbag/libratbag/issues/171)). It would also be fun to make the color in the SVG change depending on the selection, but this is more of a nice-to-have extra ;)
 
 All LEDs will be shown in the list. In the case of exceptionally many LEDs, the list will scroll. Clicking on an effect selects it and opens its configuration popover. The color button opens a [GtkColorChooserDialog](https://developer.gnome.org/gtk3/stable/GtkColorChooserDialog.html).
+
+# Related software
+
+To discuss the current designs here we present related software. The images are not hosted by us, so they might disappear at any time. It's a selection of the most advanced/interesting projects out there, unmaintained and/or outdated projects are not shown.
+
+## Logitech Gaming Software (Windows)
+
+According to Logitech *"Logitech Gaming Software lets you customize Logitech G gaming mice, keyboards, headsets and select wheels"*. We only present the relevant gaming mice parts.
+
+### Welcome screen
+
+![Logitech Gaming Software welcome screen](http://www.logitech.com/assets/53095/logitech-gaming-software-images.jpg)
+
+### Pointer settings
+
+![Logitech Gaming Software pointer settings](http://www.logitech.com/assets/53095/3/logitech-gaming-software-images.jpg)
+
+### Button mappings
+
+![Logitech Gaming Software button mappings](http://static.filehorse.com/screenshots/drivers/logitech-gaming-software-screenshot-03.jpg)
+
+### LEDs
+
+![Logitech Gaming Software LEDs](https://www.gamecrate.com/sites/default/files/Logitech%20Gaming%20Software%20lighting%20settings_0.jpg)
+
+## [razorCommander](https://github.com/GabMus/razerCommander) (Linux)
+
+Supports more than mice. Mouse support is limited to lighting effects and most macro features.
+
+![razorCommander](https://github.com/GabMus/razerCommander/blob/master/preview.gif?raw=true)
+
+## [RazerGenie](https://github.com/z3ntu/RazerGenie) (Linux)
+
+Standalone Qt application for configuring your Razer devices under GNU/Linux.
+
+![RazerGenie](https://camo.githubusercontent.com/5f564785fa4bce6637130e37c16ff29e637f420a/68747470733a2f2f7a336e74752e6769746875622e696f2f52617a657247656e69652f73637265656e73686f74732f6d61696e77696e646f772e706e67)
+
+## [Roccat's official support for Linux](https://sourceforge.net/projects/roccat/)
+
+![Roccat Linux mouse configuration](https://a.fsdn.com/con/app/proj/roccat/screenshots/roccattyonconfig.png/1)
+
+## [Polychromatic](https://github.com/lah7/polychromatic)
+
+![Polychromatic welcome screen](https://cloud.githubusercontent.com/assets/13032135/24726657/1825ccca-1a4b-11e7-8544-47f6611775f9.png)
+
+There is a mice configuration page, but there are no screenshots of that. I couldn't get it to work myself. There are more screenshots [here](https://github.com/lah7/polychromatic/blob/master/.readme/Screenshots.md).
+
+## [Razorcfg](https://bues.ch/cms/hacking/razercfg) (Linux)
+
+*"This is the next generation Razer device configuration tool bringing the Razer gaming experience to the free OpenSource world. The tool architecture is based on "razerd", which is a background daemon doing all of the lowlevel privileged hardware accesses. The user interface tools are "razercfg", a commandline tool; and "qrazercfg", a Qt based graphical device configuration tool (see screenshot below)."*
+
+![Razorcfg](http://bues.ch/images/qrazercfg.png)
