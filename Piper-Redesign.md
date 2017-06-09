@@ -3,6 +3,7 @@ A Piper redesign is in the works under Google Summer of Code 2017. All ideas and
 The following mockups currently do not handle the following scenarios:
 
 * Unable to connect to the dbus daemon
+  * *hjdskes: This will be done in a third variation of the welcome screen, similar to the one that is displayed when no configurable devices are found*
 * Device found, but it went boom for some reason.
 * Device disconnected
   * *hjdskes: I suppose all controls can be made insensitive, with an in-app notification informing the user of what happened. At the same time, any uncommitted changes will be lost, unless we can cache them until the device is connected again?*
