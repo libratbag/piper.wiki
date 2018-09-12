@@ -1,3 +1,5 @@
+**This page is kept for archival reasons only. The content may be outdated.**
+
 A Piper redesign is in the works under Google Summer of Code 2017. All ideas and mockups will be presented here, so that we can gather opinions and feedback to finalize the design. Please see the final paragraph for the designs of other, related software.
 
 Unrelated to the mockups, Piper will handle the following scenarios:
