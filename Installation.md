@@ -1,0 +1,39 @@
+You can install Piper by either using your distribution's repository (preferred if it exists), using the Flatpak or by building it from source. Piper is packaged for the following distributions:
+
+# Using your distribution's repository
+
+We are aware of the following distributions shipping Piper in their repositories:
+
+* Fedora: `dnf install piper`
+* Arch: `pacman -S piper`
+* Ubuntu: add [this PPA](https://launchpad.net/~libratbag-piper/+archive/ubuntu/piper-libratbag-git), and then install using `sudo apt install piper`
+* OpenSUSE: `zypper install piper`
+
+If your favorite distribution also ships Piper, please let us know so we can add it to the list here.
+
+# Installing the Flatpak
+
+Piper is also available as a [Flatpak](https://flatpak.org/). For technical reasons, ratbagd cannot be flatpaked yet so users must install [manually](https://github.com/libratbag/libratbag/wiki/Installation).
+
+You can find Piper on Flathub [here](https://flathub.org/apps/details/org.freedesktop.Piper).
+
+# Building from source
+
+Piper uses the [meson build system](https://mesonbuild.com/), which in turn uses [ninja](https://ninja-build.org/) to build and install itself. Run the following commands to clone Piper and initialize the build:
+
+```
+$ git clone https://github.com/libratbag/piper.git
+$ cd piper
+$ meson builddir --prefix=/usr/
+```
+
+If you run into missing dependencies, see [our FAQ](https://github.com/libratbag/piper/wiki/FAQ#im-missing-some-dependencies) and/or [this blogpost](https://who-t.blogspot.com/2018/07/meson-fails-with-native-dependency-not-found.html).
+
+To build or re-build after code-changes and install, run:
+
+```
+$ ninja -C builddir
+$ sudo ninja -C builddir install
+```
+
+Note: `builddir` is the build output directory and can be changed to any other directory name.
