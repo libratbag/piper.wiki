@@ -19,7 +19,7 @@ You can find Piper on Flathub [here](https://flathub.org/apps/details/org.freede
 
 # Building from source
 
-Piper uses the [meson build system](https://mesonbuild.com/), which in turn uses [ninja](https://ninja-build.org/) to build and install itself. Run the following commands to clone Piper and initialize the build:
+Piper uses the [meson build system](https://mesonbuild.com/) version 0.42 or later, which in turn uses [ninja](https://ninja-build.org/) to build and install itself. Run the following commands to clone Piper and initialize the build:
 
 ```
 $ git clone https://github.com/libratbag/piper.git
