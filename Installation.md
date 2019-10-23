@@ -13,7 +13,7 @@ If your favorite distribution also ships Piper, please let us know so we can add
 
 # Installing the Flatpak
 
-Piper is also available as a [Flatpak](https://flatpak.org/). For technical reasons, ratbagd cannot be flatpaked yet so users must install [manually](https://github.com/libratbag/libratbag/wiki/Installation).
+Piper is also available as a [Flatpak](https://flatpak.org/). For technical reasons, ratbagd cannot be flatpaked yet so users must install [manually](https://github.com/libratbag/libratbag/wiki/Installation). The Piper flatpak requires the latest version of libratbag.
 
 You can find Piper on Flathub [here](https://flathub.org/apps/details/org.freedesktop.Piper).
 
