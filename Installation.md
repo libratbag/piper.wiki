@@ -8,6 +8,7 @@ We are aware of the following distributions shipping Piper in their repositories
 * Arch: `pacman -S piper`
 * Ubuntu: add [this PPA](https://launchpad.net/~libratbag-piper/+archive/ubuntu/piper-libratbag-git), and then install using `sudo apt install piper`
 * OpenSUSE: `zypper install piper`
+* Solus: `eopkg it piper`
 
 If your favorite distribution also ships Piper, please let us know so we can add it to the list here.
 
