@@ -22,7 +22,7 @@ You can find Piper on Flathub [here](https://flathub.org/apps/details/org.freede
 
 # Building from source
 
-Install the distribution-specific [build dependencies](https://github.com/libratbag/piper/blob/master/.circleci/config.yml#L4) first.
+Install the distribution-specific build dependencies first.
 
 Piper uses the [meson build system](https://mesonbuild.com/) version 0.42 or later, which in turn uses [ninja](https://ninja-build.org/) to build and install itself. Run the following commands to clone Piper and initialize the build:
 
